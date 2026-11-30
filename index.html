@@ -1,0 +1,148 @@
+s<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sohom Sengupta – Interactive Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--card:#fff;--ink:#0E1A33;--mut:#566480;--rule:#D3DAE6;--D:#E4572E;--B:#1F6FEB;--P:#8A4DF0;--W:#0E9F6E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#131C31;--ink:#E8EDF8;--mut:#93A0BD;--rule:#26324F;--D:#FF7A59;--B:#5B9BFF;--P:#A97BFF;--W:#2FD39A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--card:#131C31;--ink:#E8EDF8;--mut:#93A0BD;--rule:#26324F;--D:#FF7A59;--B:#5B9BFF;--P:#A97BFF;--W:#2FD39A;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Newsreader,Georgia,serif}
+h1,h2,h3,button,.ui{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 22px 56px}
+h1{font-size:clamp(44px,8vw,92px);line-height:.95;letter-spacing:-.03em;font-weight:800;margin:0}
+.role{font:500 clamp(17px,2.4vw,22px)/1.3 "Bricolage Grotesque",sans-serif;color:var(--mut);margin:14px 0 18px}
+.lead{max-width:62ch;margin:0 0 30px}
+h2{font-size:26px;letter-spacing:-.01em;margin:52px 0 6px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.ctl b{font:500 14px "Bricolage Grotesque",sans-serif;color:var(--mut);margin-right:4px}
+.chip{font:500 14px "Bricolage Grotesque",sans-serif;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.ln{display:inline-flex;align-items:center;gap:8px}.chip.ln i{width:22px;height:6px;border-radius:3px;background:var(--c)}
+.chip.ln[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
+.chip.ln[aria-pressed="true"]{background:var(--card);color:var(--ink);border-color:var(--c)}
+.map{background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow-x:auto;padding:6px 0}
+svg{display:block;min-width:760px;width:100%;height:auto}
+.st{cursor:pointer;transition:opacity .2s;outline:none}
+.st circle.h{fill:none;stroke:var(--ink);stroke-width:2;opacity:0;transition:opacity .2s}
+.st:hover circle.h,.st:focus-visible circle.h,.st.on circle.h{opacity:.9}
+.st.dim{opacity:.18}.st text{font:500 12px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.st.on text{font-weight:800}.trk{transition:opacity .2s}.yr{font:500 11px "Bricolage Grotesque",sans-serif;fill:var(--mut)}
+.det{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-left:8px solid var(--c,var(--D));border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px}
+.det h3{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.det .m{color:var(--mut);margin:0 0 12px}.det ul{margin:0;padding-left:20px}.det li{margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font:500 13px "Bricolage Grotesque",sans-serif;background:var(--bg);border-radius:99px;padding:3px 11px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.nums div{border-top:3px solid var(--ink);padding-top:10px}
+.nums strong{display:block;font:800 clamp(32px,4.4vw,46px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.nums span{color:var(--mut);font-size:15px;line-height:1.3;display:block;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.rows{margin:0;padding:0;list-style:none}.rows li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rows .y{font:500 15px "Bricolage Grotesque",sans-serif;color:var(--mut);white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:700 16px "Bricolage Grotesque",sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font:500 15px "Bricolage Grotesque",sans-serif;opacity:0;pointer-events:none;transition:.25s}
+.toast.s{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--B);outline-offset:2px}
+@media(max-width:760px){.det{grid-template-columns:1fr}.wrap{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Sohom Sengupta</h1>
+<p class="role">Principal Consultant · Program &amp; Delivery Leadership · Business Architecture · London</p>
+<p class="lead">18+ years running enterprise transformation programs across banking, insurance, healthcare and retail, with distributed teams of 15–30+ in the UK, Europe and India. I run the program and design the solution underneath it, from Pega CDH to Microsoft Viva and Azure data platforms.</p>
+
+<h2>My career as a route map</h2>
+<p class="sub">Four lines of work, 2006 to today. Dates show time at each company; individual project dates are left out. Select a station for the story, switch lines on and off, or pick a skill to see where I used it.</p>
+<div class="ctl" id="lines" role="group" aria-label="Lines"><b>Lines</b></div>
+<div class="ctl" id="skills" role="group" aria-label="Skills"><b>Skill</b></div>
+<div class="map"><svg id="map" viewBox="0 0 1000 340" role="img" aria-label="Career timeline route map"></svg></div>
+<article class="det" id="det" aria-live="polite"></article>
+
+<h2>Scale of delivery</h2>
+<div class="nums" id="nums"></div>
+
+<h2>Delivered for</h2>
+<div class="tags" id="cl"></div>
+
+<div class="two">
+<section><h2>Certifications</h2><ul class="rows" id="certs"></ul></section>
+<section><h2>Education</h2><ul class="rows" id="edu"></ul></section>
+</div>
+
+<h2>Get in touch</h2>
+<p class="sub">Based in London.</p>
+<div class="cta"><button class="btn" id="copy">Copy email address</button><a class="btn o" href="https://linkedin.com/in/sohom-sengupta" target="_blank" rel="noopener">Open LinkedIn</a></div>
+</main>
+<div class="toast" id="toast">Email address copied</div>
+<script>
+var EMAIL="sohomsenguptaibsh@gmail.com";
+var L={D:{n:"Program & delivery",y:70},B:{n:"Data, BI & analytics",y:140},P:{n:"Decisioning & architecture",y:210},W:{n:"Digital workplace",y:280}};
+var X=function(yr){return 40+(yr-2006)/20.9*920};
+var S=[
+{id:1,yr:2007.5,l:["D"],lab:"Satyam",role:"Associate Consultant",org:"Satyam Computer Services",d:"Jul 2006 – Jul 2008",cl:"Payments, energy, insurance and UN clients",t:["Governance","Program leadership"],p:["Designed a PMO architecture and RACI based on PMBOK for a retail payments exchange","Built a value-governance and portfolio framework for a UK energy major","Created PROBE, a repository of program management practice drawn from PMBOK, OPM3, PRINCE2 and P3M3"]},
+{id:2,yr:2010.3,l:["B"],lab:"Nuevora",role:"Product Manager",org:"Nuevora",d:"Mar 2010 – Jun 2011",cl:"Banking, software and retail analytics clients",t:["Analytics modelling","Stakeholders"],p:["Led a program to predict deposit volumes and set optimal deposit pricing for a South African bank","Compared logistic regression, multinomial logistic regression and ARIMA time series models","Built a pan-USA customer database framework and segmentation tool for a Fortune 500 software company"]},
+{id:3,yr:2011.9,l:["B"],lab:"Healthcare BI",role:"Functional Consultant / Business Analyst",org:"Tech Mahindra",d:"Jul 2011 – Apr 2019",cl:"Fortune 500 British pharmaceutical company, London",t:["Data warehouse","SAP","Qlik","Stakeholders"],p:["Rolled out BI across 18+ markets in Europe, Russia/CIS, Asia Pacific, India and North America","Designed data warehouse architecture and reporting for sales, gross-to-net, P&L and trade spend","Delivered 200+ change requests and led UAT for sign-off across markets","Won a Star Award, an Excellence Award and a Pat on the Back"]},
+{id:11,yr:2012.8,l:["D"],lab:"Quality consulting",role:"Quality Consultant",org:"Tech Mahindra",d:"Jul 2011 – Apr 2019",cl:"Fortune 500 British pharmaceutical company, plus retail and technology clients in Bangalore and Hyderabad",t:["Governance","Stakeholders"],p:["Guided project teams on SDLC process, documentation and quality management","Assessed Agile and non-Agile processes across 30+ offshore IT projects for a British grocery retailer and set an improvement roadmap","Defined finance, QA and continuous improvement processes for a Dutch technology company","Ran a TMMI-based gap analysis of an offshore testing and QA center for an American technology conglomerate"]},
+{id:10,yr:2013.7,l:["B"],lab:"QlikView PoC",role:"Business Intelligence Project Manager",org:"Tech Mahindra",d:"Jul 2011 – Apr 2019",cl:"Fortune 500 British pharmaceutical company, London",t:["Qlik","Stakeholders"],p:["Built a QlikView proof of concept for a BMC Remedy-based service and project management dashboard","Managed requirements elicitation, scoping and validation, and led a team of 2 QlikView developers","Owned mockups and dashboard design, delivered to customer acceptance and interest from other business units"]},
+{id:4,yr:2015.6,l:["B"],lab:"Risk analytics",role:"Risk Analytics Consultant",org:"Tech Mahindra",d:"Jul 2011 – Apr 2019",cl:"Fortune 500 British pharmaceutical company, London",t:["Qlik","SAP","Stakeholders","Analytics modelling"],p:["Built insights for Financial Risk and Controls across Record-to-Report and Procure-to-Pay","Processed datasets from 50M+ to under 1M points with QlikSense scripts and star-schema models","Presented findings to the Group Financial Controller and the VP, Risk and Compliance","Analysed manual journal thresholds, open purchase orders and duplicate invoices"]},
+{id:5,yr:2017.8,l:["D","B"],lab:"Service delivery",role:"Service Delivery Manager",org:"Tech Mahindra",d:"Jul 2011 – Apr 2019",cl:"Fortune 500 British pharmaceutical company, London",t:["Program leadership","Azure","Qlik"],p:["Ran existing service delivery and onboarded new services","Led a support team of 30+ across on-premise BI, Azure administration and Azure data applications"]},
+{id:6,yr:2020.3,l:["D"],lab:"Munich program",role:"Program Manager",org:"Infosys",d:"Jul 2019 – Jun 2022",cl:"Multinational financial services company, Munich",t:["Program leadership","Stakeholders","Pega"],p:["Delivered a multi-million-dollar insurance policy booking rollout that retired legacy platforms","Managed a delivery team of 15+ across Munich and India","Owned stakeholders, planning, release planning and cross-stream communication"]},
+{id:7,yr:2021.8,l:["P"],lab:"Pega CDH architect",role:"Lead Business Architect / Decision Architect",org:"Infosys",d:"Jul 2019 – Jun 2022",cl:"Global banking and financial services company, London and Munich",t:["Pega","Stakeholders"],p:["Architected an omni-channel, always-on campaign platform for Commercial Banking","Built offers, engagement policies, eligibility, contact policies and arbitration in Pega Next Best Action Designer","Broke customer journeys into micro-journeys to test feasibility and complexity","Drew the roadmap for a Pega CDH Centre of Excellence"]},
+{id:8,yr:2023.6,l:["D"],lab:"Claims transformation",role:"Program Manager / Workstream Lead",org:"Capgemini",d:"Jul 2022 – Till date",cl:"Leading UK insurance organization, London",t:["Program leadership","Vendors","APIs","Stakeholders"],p:["Ran third-party integrations in a multi-year claims move from legacy systems to Guidewire","Delivered 15+ integrations over five releases across Home, Commercial Property and Commercial Motor","Negotiated contracts and timelines with Procurement and partners such as Verisk, Experian and LexisNexis","Delivered API-based real-time integrations and data feeds across Guidewire and WebMethods"]},
+{id:9,yr:2025.9,l:["D","W"],lab:"Viva rollout",role:"Program Manager / Technical Lead",org:"Capgemini",d:"Jul 2022 – Till date",cl:"Global banking and financial services company, London",t:["Viva","Fabric","Program leadership","Stakeholders"],p:["Leads a new digital workplace built on Viva Connections for 120,000+ colleagues","Delivered five Viva apps globally: Engage Premium, Insights Premium, Connections, Amplify and Learning","Leads “Future of Colleague Listening” using Viva Glint, Viva Pulse and Microsoft Forms","Uses Microsoft Fabric for Viva insights to guide adoption and engagement"]}];
+var SK=["Viva","Fabric","Pega","Program leadership","Stakeholders","Vendors","Data warehouse","Qlik","Azure","SAP","Analytics modelling","Governance","APIs"];
+var st={sel:9,off:{},skill:null},$=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg";
+function byId(i){return S.filter(function(s){return s.id==i})[0]}
+// controls
+Object.keys(L).forEach(function(k){var b=document.createElement("button");b.className="chip ln";b.style.setProperty("--c","var(--"+k+")");b.setAttribute("aria-pressed","true");b.innerHTML="<i></i>"+L[k].n;b.onclick=function(){st.off[k]=!st.off[k];b.setAttribute("aria-pressed",!st.off[k]);paint()};$("lines").appendChild(b)});
+SK.forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed","false");b.onclick=function(){st.skill=st.skill==k?null:k;[].forEach.call($("skills").querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c.textContent==st.skill)});paint()};$("skills").appendChild(b)});
+// map
+var h="";
+[2006,2010,2014,2018,2022,2026].forEach(function(y){h+='<line x1="'+X(y)+'" x2="'+X(y)+'" y1="20" y2="300" stroke="var(--rule)" stroke-dasharray="3 5"/><text class="yr" x="'+X(y)+'" y="326" text-anchor="middle">'+y+'</text>'});
+function path(k){var p=S.filter(function(s){return s.l.indexOf(k)>-1}),y=L[k].y,x0=X(p[0].yr),x1=X(p[p.length-1].yr);
+ if(p.length==1){x0-=45;x1+=30}else if(k=="D"){x0=40}else{x0-=22}
+ return '<path class="trk" data-k="'+k+'" d="M'+x0+' '+y+'H'+x1+'" stroke="var(--'+k+')" stroke-width="9" stroke-linecap="round" fill="none"/>'}
+Object.keys(L).forEach(function(k){h+=path(k)});
+S.filter(function(s){return s.l.length>1}).forEach(function(s){var ys=s.l.map(function(k){return L[k].y});h+='<path class="trk" data-k="'+s.l.join("")+'" d="M'+X(s.yr)+' '+Math.min.apply(0,ys)+'V'+Math.max.apply(0,ys)+'" stroke="var(--ink)" stroke-width="5" fill="none"/>'});
+S.forEach(function(s){var x=X(s.yr),y=L[s.l[0]].y,sy=s.l.length>1?Math.max.apply(0,s.l.map(function(k){return L[k].y})):y;
+ h+='<g class="st" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+s.role+', '+s.org+', '+s.d+'">';
+ s.l.forEach(function(k){var cy=L[k].y;h+='<circle cx="'+x+'" cy="'+cy+'" r="10" fill="var(--card)" stroke="'+(s.l.length>1?"var(--ink)":"var(--"+k+")")+'" stroke-width="4"/>';h+='<circle class="h" cx="'+x+'" cy="'+cy+'" r="17"/>'});
+ h+='<text x="'+x+'" y="'+(sy+34)+'" text-anchor="middle">'+s.lab+'</text></g>'});
+h+='<g id="tr" opacity="0"><circle r="7" fill="var(--ink)"/><text class="yr" y="-14" text-anchor="middle" id="try"></text></g>';
+var svg=$("map");svg.innerHTML=h;
+svg.addEventListener("click",function(e){var g=e.target.closest(".st");if(g){st.sel=+g.dataset.id;paint()}});
+svg.addEventListener("keydown",function(e){var g=e.target.closest&&e.target.closest(".st");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();st.sel=+g.dataset.id;paint()}});
+function paint(){
+ [].forEach.call(svg.querySelectorAll(".st"),function(g){var s=byId(g.dataset.id),vis=s.l.some(function(k){return !st.off[k]}),m=!st.skill||s.t.indexOf(st.skill)>-1;
+  g.classList.toggle("dim",!(vis&&m));g.classList.toggle("on",s.id==st.sel)});
+ [].forEach.call(svg.querySelectorAll(".trk"),function(p){var ks=p.dataset.k.split("").length>1&&p.dataset.k.length>1?p.dataset.k.split(""):[p.dataset.k];p.style.opacity=ks.some(function(k){return !st.off[k]})?1:.12});
+ var s=byId(st.sel),d=$("det");d.style.setProperty("--c","var(--"+s.l[0]+")");
+ d.innerHTML='<div><h3>'+s.role+'</h3><p class="m">'+s.org+' · '+s.d+'<br>'+s.cl+'</p><div class="tags">'+s.t.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div></div><ul>'+s.p.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'}
+paint();
+// intro: one pass along the career
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){var tr=$("tr"),ty=$("try"),t0=null;tr.setAttribute("opacity",1);
+ (function f(ts){t0=t0||ts;var u=Math.min(1,(ts-t0)/3200),e=1-Math.pow(1-u,3);tr.setAttribute("transform","translate("+(40+e*880)+" 70)");ty.textContent=Math.round(2006+e*20);if(u<1)requestAnimationFrame(f);else tr.setAttribute("opacity",0)})(performance.now())}
+// numbers
+var N=[[18,"+","years leading enterprise transformation"],[120000,"+","colleagues reached by the global Viva rollout"],[18,"+","markets served on a global healthcare BI program"],[30,"+","people in the largest team I have led"],[15,"+","third-party integrations delivered for a claims transformation"],[200,"+","change requests delivered on one BI program"]];
+$("nums").innerHTML=N.map(function(n){return '<div><strong data-n="'+n[0]+'" data-s="'+n[1]+'">0</strong><span>'+n[2]+'</span></div>'}).join("");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,n=+el.dataset.n,t0=null;(function f(ts){t0=t0||ts;var u=Math.min(1,(ts-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-u,3))).toLocaleString("en-GB")+el.dataset.s;if(u<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.6});
+[].forEach.call(document.querySelectorAll("[data-n]"),function(e){e.textContent=(+e.dataset.n).toLocaleString("en-GB")+e.dataset.s;io.observe(e)});
+$("cl").innerHTML=["Barclays","RSA Insurance","HSBC","Siemens Healthineers","Allianz","GlaxoSmithKline","Tesco","Cisco","Nedbank","Philips","KPN"].map(function(c){return '<span class="tag">'+c+'</span>'}).join("");
+$("certs").innerHTML=[["Claude Certified Associate Foundation","2026"],["Pega Certified Decisioning Consultant v8.5","2021"],["Pega Certified Data Scientist v8","2019"],["Certified Pega Business Architect v7.4","2019"],["Microsoft Certified Solutions Associate: BI","2018"],["Certified Scrum Master, Scrum Alliance","2018"],["Microsoft Certified Application Developer","2006"]].map(function(c){return '<li><span>'+c[0]+'</span><span class="y">'+c[1]+'</span></li>'}).join("");
+$("edu").innerHTML=[["MBA, Finance and Marketing, ICFAI Business School, Hyderabad","2010"],["B.Tech, Computer Science, NIT Silchar","2006"],["Senior secondary, Kendriya Vidyalaya Duliajan","2002"]].map(function(c){return '<li><span>'+c[0]+'</span><span class="y">'+c[1]+'</span></li>'}).join("");
+$("copy").onclick=function(){var done=function(){var t=$("toast");t.classList.add("s");setTimeout(function(){t.classList.remove("s")},1800)};
+ try{navigator.clipboard.writeText(EMAIL).then(done,function(){prompt("Copy this address",EMAIL)})}catch(e){prompt("Copy this address",EMAIL)}};
+</script>
+</body>
+</html>
